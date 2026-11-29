@@ -506,16 +506,20 @@ function player_sort(string $a, string $b) {
                     foreach ($player_lnns_arr as $key => $arr) {
                         $player = $arr[0];
                         $count = $arr[1];
+                        $gamecount = count(array_unique($player_games->{$player}));
                         if ($player == '-') {
                             continue;
                         }
-                        $game_lnns = array_intersect($PC98_LNN, $player_games->{$player}) == $PC98_LNN ? count(array_unique($player_games->{$player})) . _(' (All PC-98)') : count(array_unique($player_games->{$player}));
-                        $game_lnns = array_intersect($WINDOWS_LNN, $player_games->{$player}) == $WINDOWS_LNN ? count(array_unique($player_games->{$player})) . _(' (All Windows)') : $game_lnns;
-                        $game_lnns = array_intersect($ALL_LNN, $player_games->{$player}) == $ALL_LNN ? count(array_unique($player_games->{$player})) . _(' (All Games)') : $game_lnns;
+                        if ($gamecount > $count) {
+                            $count += 1;
+                        }
+                        $game_lnns = array_intersect($PC98_LNN, $player_games->{$player}) == $PC98_LNN ? $gamecount . _(' (All PC-98)') : $gamecount;
+                        $game_lnns = array_intersect($WINDOWS_LNN, $player_games->{$player}) == $WINDOWS_LNN ? $gamecount . _(' (All Windows)') : $game_lnns;
+                        $game_lnns = array_intersect($ALL_LNN, $player_games->{$player}) == $ALL_LNN ? $gamecount . _(' (All Games)') : $game_lnns;
                         echo '<tr><td></td>';
                         echo '<td><a href="?player=' . urlencode($player) . '">' . $player . '</a></td>';
                         echo '<td data-sort="' . $count . '">' . $count . '</td>';
-                        echo '<td data-sort="' . count(array_unique($player_games->{$player})) . '">' . $game_lnns . '</td></tr>';
+                        echo '<td data-sort="' . $gamecount . '">' . $game_lnns . '</td></tr>';
                     }
                 ?>
             </tbody>
