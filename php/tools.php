@@ -21,13 +21,16 @@
 		'translation patcher and modding tool</a>, which can also be downloaded using our mirror below ' .
 		'(see THCRAP section). These patches will have the favicon of their site next to them.');
 	?></p>
+	<p><?php
+		echo _('Using an input lag removal patch (such as vpatch or neopatch) is <strong>absolutely essential</strong> for gameplay and is <em>strongly recommended</em>. On all computers newer than Windows XP, ' .
+		'especially the older Touhou games will have input lag, which means that your key presses or button presses will take a bit of time before they actually do something in the game. ' .
+		'These patches fix that. See the "Essential Tools" section right below.');
+	?></p>
     <h2><?php echo _('Contents') ?></h2>
     <div class='contents'>
-        <p><a href='#vpatch'><strong>Vpatch</strong></a></p>
-        <p><a href='#thprac'><strong>thprac</strong></a></p>
-        <p><a href='#thcrap'>thcrap</a></p>
-        <p><a href='#d8d9'><?php echo _('DX8 to DX9 converter') ?></a></p>
-        <p><a href='#oilp'><?php echo _('OpenInputLagPatch') ?></a></p>
+        <p><a href='#vpatch'><strong><?php echo _('Essential Tools') ?></strong></a>(vpatch, dx8dx9, etc.)</p>
+        <p><a href='#thprac'><strong>thprac</strong></a> (Practice)</p>
+        <p><a href='#thcrap'><strong>thcrap</strong></a> (Translation)</p>
         <p><a href='#shottypes'><?php echo _('Shottype Modifications') ?></a></p>
         <p><a href='#hardultra'><?php echo _('Hard Mode / Ultra Patches') ?></a></p>
         <p><a href='#graphical'><?php echo _('Graphical Patches') ?></a></p>
@@ -44,19 +47,60 @@
     </div>
     <!-- Vpatch -->
     <hr>
-    <h2 id='vpatch'>Vpatch</h2>
+    <h2 id='vpatch'><?php echo _('Essential Tools') ?></h2>
+	<p><strong>Vpatch</strong></p>
     <p><?php
 		echo _('Removes input delay, allows you to increase in-game FPS (default is 60), optionally fixes several bugs '
 		.'(PCB cherry display, MoF MarisaB 3-power unfocus, UFO 2.147b score display). The input delay is mostly ' .
 		'prevalent in the older games (EoSD to IN) and running them on Vpatch will significantly improve the gameplay ' .
 		'experience. It allows you to set a custom screen resolution as well.</p>' .
-		'<p>Vpatch is applicable to all official shooting games bar HSiFS, WBaWC and UM.');
+		'<p>Vpatch is applicable to all official shooting games up to LoLK (Touhou 15). No longer actively developed.');
 	?></p>
 	<div>
     	<p><a href='https://maribelhearn.com/mirror/VsyncPatch.zip' target='_blank'><?php echo _('Download') ?></a></p>
     	<p><a href='https://maribelhearn.com/mirror/VsyncPatchUnicode.zip' target='_blank'><?php echo _('Unicode vpatch for EoSD (th06)') ?></a></p>
     	<p><a href='https://maribelhearn.com/mirror/VsyncPatchPoFV.zip' target='_blank'><?php echo _('Alternate vpatch for PoFV (th09)') ?></a></p>
 	</div>
+    <!-- OILP -->
+	<p><strong>OpenInputLagPatch</strong></p>
+    <p><?php
+		echo _('An alternative to vpatch, which fixes frame limiter and input lag issues in Touhou games. Put the files in the same directory as the game and run oilp_loader.exe to launch the game. ' .
+		'OpenInputLagPatch supports all official shooting games up to HBM (Touhou 18.5). No longer actively developed. <a href="https://github.com/crosire/d3d8to9" target="_blank">Its GitHub repository can be found here.</a>');
+	?></p>
+	<p><?php
+		echo _('For EoSD, PCB, IN, PoFV and StB (Touhou 6 to 9.5), you also need the <strong>DX8 to DX9 converter</strong>. 
+		The older "enbconvertor" will not work; you need the converter linked below.');
+	?></p>
+	<div>
+		<p><a href='https://github.com/khang06/OpenInputLagPatch' target='_blank'><?php echo _('Download (github.com)') ?></a></p>
+    	<p><a href='https://maribelhearn.com/mirror/OpenInputLagPatch.zip' target='_blank'><?php echo _('Download (maribelhearn.com mirror)') ?></a></p>
+	</div>
+    <!-- neopatch -->
+	<p><strong>neopatch</strong></p>
+    <p><?php
+		echo _('Actively developed, modern vpatch alternative that leverages modern features like high resolution timers for framerate limiting. Currently supports all official shooting games up to FW (Touhou 20).' .
+		'Also supports StB, DS and GFW (Touhou 9.5, 12.5, 12.8). <a href="https://github.com/astral4/neopatch" target="_blank">See the neopatch GitHub repository for how to use.</a>');
+	?></p>
+	<div>
+		<p><a href='https://github.com/astral4/neopatch/releases/latest' target='_blank'><?php echo _('Download') ?></a></p>
+	</div>
+	<!-- Dgvoodoo2 -->
+	<p><strong>Dgvoodoo2</strong></p>
+	<p><?php echo _('Upgrades old DirectX versions to DX11 or DX12 on modern computers. Useful for older Touhou games. May or may not be compatible with vpatch, OILP or neopatch; test for yourself. ' .
+	'<a href="https://github.com/dege-diosg/dgVoodoo2" target="_blank">GitHub repository.</a>') ?></p>
+	<p><a href='https://github.com/dege-diosg/dgVoodoo2/releases/latest' target='_blank'><?php echo _('Download') ?></a></p>
+	<!-- DXVK -->
+	<p><strong>DXVK</strong></p>
+	<p><?php echo _('Translates DirectX calls into Vulkan on modern computers. Can be used on top of other patches. On Linux, DXVK can be installed using your package manager or by using a game manager like Lutris. ' .
+	'<a href="https://github.com/doitsujin/dxvk" target="_blank">See their GitHub repository for more information and usage instructions.</a>') ?></p>
+	<p><a href='https://github.com/doitsujin/dxvk/releases/latest' target='_blank'><?php echo _('Download') ?></a></p>
+    <!-- d8d9 -->
+    <p><strong><?php echo _('DX8 to DX9 converter') ?></strong></p>
+    <p><?php
+		echo _('Makes the older Touhou Windows games (EoSD, PCB, IN, PoFV and StB) run properly on Windows 10 and 11. ' .
+		'Extract it into the folders of these games for it to take effect.');
+	?></p>
+    <p><a href='https://github.com/crosire/d3d8to9/releases/latest' target='_blank'><?php echo _('Download') ?></a></p>
 	<!-- Thprac -->
 	<hr>
 	<?php echo _('<h2 id="thprac">thprac (universal practice tool by Ack)</h2>') ?>
@@ -89,25 +133,6 @@
     	<p><a href='https://www.thpatch.net/wiki/Touhou_Patch_Center:Download' target='_blank'><?php echo _('Download') ?> (thpatch.net)</a></p>
     	<p><a href='https://maribelhearn.com/mirror/thcrap.zip' target='_blank'><?php echo _('Download') . _(' (maribelhearn.com mirror)') ?></a></p>
 	</div>
-    <!-- d8d9 -->
-    <hr>
-    <h2 id='d8d9'><?php echo _('DX8 to DX9 converter') ?></h2>
-    <p><?php
-		echo _('Makes the older Touhou Windows games (EoSD, PCB, IN, PoFV and StB) run properly on Windows 10 and 11. ' .
-		'Extract it into the folders of these games for it to take effect.');
-	?></p>
-    <p><a href='https://github.com/crosire/d3d8to9/releases/latest' target='_blank'><?php echo _('Download') ?></a></p>
-    <!-- OILP -->
-    <hr>
-    <h2 id='oilp'><?php echo _('OpenInputLagPatch') ?></h2>
-    <p><?php
-		echo _('An alternative to vpatch, which fixes frame limiter and input lag issues in Touhou games. Put the files in the same directory as the game and run oilp_loader.exe to launch the game.');
-	?></p>
-	<p><?php
-		echo _('If you are playing the older Touhou Windows games (EoSD, PCB, IN, PoFV and StB), you also need the <strong>DX8 to DX9 converter</strong>. 
-		The older "enbconvertor" will not work; you need the converter linked above.');
-	?></p>
-    <p><a href='https://maribelhearn.com/mirror/OpenInputLagPatch.zip' target='_blank'><?php echo _('Download') ?></a></p>
     <!-- Shottype Modifications -->
     <hr>
     <h2 id='shottypes'><?php echo _('Shottype Modifications') ?></h2>
@@ -210,9 +235,15 @@
     <hr>
     <h2 id='graphical'><?php echo _('Graphical Patches') ?></h2>
     <p><?php
-		echo _('Modifications to the main <span class="code">.dat</span> files of the games ' .
-		'that change the way the game looks.');
+		echo _('Graphics-related patches that may enhance the gameplay experience, or make modifications to the main <span class="code">.dat</span> files of the games to change the look and feel of the game.');
 	?></p>
+	<p><strong><?php echo _('Touhou Borderless Patch by ') ?><a href='https://github.com/Aetopia' target='_blank'>Aetopia</a></strong></p>
+	<p><?php
+		echo _('Adds borderless and resizable windows to Touhou games that do not support them. It even works on the Steam and disk versions of the games out of the box, ' .
+		'so it is essentially plug and play. It does not provide any form of input latency reduction like vpatch or neopatch, but it does cap the refresh rate to 60 Hz to prevent framerate issues. ' .
+		'<a href="https://github.com/Aetopia/touhou-borderless-patch" target="_blank">Check the GitHub repository for more information and usage instructions.</a>');
+	?></p>
+	<p><a href='https://github.com/Aetopia/touhou-borderless-patch/releases/latest' target='_blank'><?php echo _('Download') ?></a></p>
 	<p><strong>THRotator by massanoori</strong></p>
 	<p><?php
 		echo _('Changes the screen layout to be vertically oriented, similar to arcade shoot \'em up games. Ideal for vertical displays.');
