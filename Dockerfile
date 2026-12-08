@@ -31,6 +31,9 @@ echo "<Directory /var/www/maribelhearn.com>" >> /usr/local/apache2/conf/httpd.co
 echo   Options -Indexes -MultiViews +FollowSymLinks >> /usr/local/apache2/conf/httpd.conf
 echo   AllowOverride None >> /usr/local/apache2/conf/httpd.conf
 echo   Require all granted >> /usr/local/apache2/conf/httpd.conf
+echo   "<FilesMatch \"thprac_version.json$\">" >> /usr/local/apache2/conf/httpd.conf
+echo     Header set Content-Type \"application/octet-stream\" >> /usr/local/apache2/conf/httpd.conf
+echo   "</FilesMatch>" >> /usr/local/apache2/conf/httpd.conf
 echo "</Directory>" >> /usr/local/apache2/conf/httpd.conf
 EOF
 
