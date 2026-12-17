@@ -431,7 +431,7 @@ function format_lm(string $lm, string $lang) {
             <select id='search'>
                 <option value=''>...</option>
                 <?php
-                    $players = curl_get($API_BASE . '/api/v1/replay/players/?type=Score&region=Eastern' . ($time_travel ? '&date__lte=' . $time_travel : ''));
+                    $players = curl_get($API_BASE . '/api/v1/replay/players/?type=Score&region=Eastern&historical=true' . ($time_travel ? '&date__lte=' . $time_travel : ''));
                     $players = json_decode($players, true);
                     $players = $players['score'];
                     natcasesort($players);
