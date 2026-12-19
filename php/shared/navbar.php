@@ -2,8 +2,6 @@
 function affiliate_sites() {
     return '<p><a href="https://touhouworldcup.com">' .
     '<span class="icon twc_icon"></span>Touhou World Cup</a></p>' .
-    '<p><a href="https://touhoureplayshowcase.com">' .
-    '<span class="icon trs_icon"></span>Touhou Replay Showcase</a></p>' .
     '<p><a href="https://priw8.github.io">' .
     '<span class="icon priw8_icon"></span>Priw8\'s site</a></p>' .
     '<p><a href="https://exphp.github.io/thpages">' .
