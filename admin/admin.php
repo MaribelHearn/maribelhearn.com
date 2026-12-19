@@ -43,6 +43,9 @@
         if ($country == 'Turkey') {
             return 'Türkiye';
         }
+        if ($country == 'French Guiana') {
+            return 'France';
+        }
         else if ($country == 'Netherlands' || $country == 'Curacao') {
             return 'The-Netherlands';
         }
