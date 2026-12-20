@@ -185,7 +185,7 @@ img {
 .wide-top {
     margin-top: 25px;
 }
-.time_travel_banner {
+.time_travel_banner, .global_banner {
     position: sticky;
     top: 0px;
     text-align: center;
@@ -194,6 +194,14 @@ img {
     margin-top: -15px;
     z-index: 1000;
     color: black !important;
+}
+.global_banner {
+    background-color: #f08080 !important;
+    font-family: sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    margin-left: -10px;
+    margin-right: -10px;
 }
 .tooltip {
     font-weight: initial;

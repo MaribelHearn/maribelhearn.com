@@ -140,6 +140,8 @@
     <body>
         <?php if (($page == 'wr' || $page == 'lnn') && (isset($_COOKIE['time_travel']) || !empty($_GET['time_travel']))) {
             echo '<p id="lastupdate" class="time_travel_banner">You are viewing the page as of ' . (isset($_COOKIE['time_travel']) ? $_COOKIE['time_travel'] : $_GET['time_travel']) . '</p>';
+        } else if ($page != 'tiers') {
+            echo '<p class="global_banner">' . _('<a href="https://bsky.app/profile/touhouworldcup.com/post/3n522tdyxkc27">Touhou World Cup\'s English and Japanese YouTube channels, and the Paradise of Boundaries YouTube channels, were terminated due to DMCA takedowns from a malicious actor. We are aware of this and are working to address this.</a>') . '</p>';
         }
         if ($page != 'tiers') {
             echo '<nav data-html2canvas-ignore><div id="nav" class="wrap">' . navbar($page) . '</div></nav>';
