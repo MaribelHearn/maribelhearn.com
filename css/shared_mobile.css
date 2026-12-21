@@ -91,6 +91,9 @@ p {
 .selected a {
     text-decoration: none;
 }
+.global_banner {
+    font-size: 16px;
+}
 #lang_icon_dark {
     display: none;
 }
