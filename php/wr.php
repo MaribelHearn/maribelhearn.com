@@ -571,6 +571,21 @@ function format_lm(string $lm, string $lang) {
         </table>
     </div>
     <footer><strong><a href='#top'><?php echo _('Back to Top') ?></a></strong></footer>
+	<input id='wrdata' type='hidden' value='<?php
+		$wrdata = '{';
+        foreach ($wrs as $game => $obj) {
+			$wrdata .= '"' . $game . '":{';
+			foreach ($obj as $diff => $shots) {
+			    $wrdata .= '"' . $diff . '":{';
+			    foreach ($shots as $shot => $data) {
+                    $wrdata .= '"' . $shot . '":' . $data[0] . ',';
+                }
+			    $wrdata = substr($wrdata, 0, -1) . '},';
+			}
+			$wrdata = substr($wrdata, 0, -1) . '},';
+		}
+		echo substr($wrdata, 0, -1) . '}';
+	?>'>
 	<input id='diffs' type='hidden' value='<?php
 		$diffs = '{';
 		foreach ($games_seen as $key => $game) {

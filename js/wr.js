@@ -373,10 +373,15 @@ function setPlayer(event) {
 
 function showPlayerWRs(player, records) {
     const playerList = document.getElementById("player_list");
+    let wrData;
 
     if (player === "") {
         document.getElementById("player_loading").style.display = "none";
         return;
+    }
+
+    if (formerWRenabled) {
+        wrData = JSON.parse(document.getElementById("wrdata").value);
     }
 
     let numberOfWRs = 0;
@@ -444,7 +449,8 @@ function showPlayerWRs(player, records) {
             highest = data.score;
         }
 
-        document.getElementById(`${game}${diff}s`).innerHTML += sep(data.score) + "<br>";
+        const wrMarker = (formerWRenabled && wrData[game][diff][shot] === data.score ? " (WR)" : "");
+        document.getElementById(`${game}${diff}s`).innerHTML += sep(data.score) + wrMarker + "<br>";
         document.getElementById(`${game}${diff}t`).innerHTML += _(shot) + "<br>";
         document.getElementById(`${game}${diff}r`).innerHTML += replay + "<br>";
         document.getElementById(`${game}${diff}v`).innerHTML += video + "<br>";
