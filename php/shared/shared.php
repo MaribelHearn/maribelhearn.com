@@ -61,33 +61,60 @@ function wrap_top() {
         }
         echo '<div id="languages">';
         if ($page == 'wr' || $page == 'lnn') {
-            echo '<a data-lang="en_GB" class="flag" href="/' . $path . '?hl=en-gb">' .
-            '<img class="flag_en" src="/assets/shared/langs/uk.png" alt="' . _('Flag of the United Kingdom') . '">' .
-            '<p class="language">English (UK)</p></a>' .
-            '<a data-lang="en_US" class="flag" href="/' . $path . '?hl=en-us">' .
-            '<img class="flag_en" src="/assets/shared/langs/us.png" alt="' . _('Flag of the United States') . '">' .
-            '<p class="language">English (US)</p></a> ';
+            if ($lang === 'en_GB') {
+                echo '<span class="flag"><img class="flag_en" src="/assets/shared/langs/uk.png" alt="' . _('Flag of the United Kingdom') . '"><p class="language"><strong>English (UK)</strong></p></span> ';
+            } else {
+                echo '<a data-lang="en_GB" class="flag" href="/' . $path . '?hl=en-gb">' .
+                '<img class="flag_en" src="/assets/shared/langs/uk.png" alt="' . _('Flag of the United Kingdom') . '">' .
+                '<p class="language">English (UK)</p></a>';
+            }
+            if ($lang === 'en_US') {
+                echo '<span class="flag"><img class="flag_en" src="/assets/shared/langs/us.png" alt="' . _('Flag of the United States') . '"><p class="language"><strong>English (US)</strong></p></span> ';
+            } else {
+                echo '<a data-lang="en_US" class="flag" href="/' . $path . '?hl=en-us">' .
+                '<img class="flag_en" src="/assets/shared/langs/us.png" alt="' . _('Flag of the United States') . '">' .
+                '<p class="language">English (US)</p></a> ';
+            }
         } else {
-            echo '<a data-lang="en_GB" class="flag" href="/' . $path . '?hl=en">' .
-            '<img class="flag_en" src="/assets/shared/langs/uk.png" alt="' . _('Flag of the United Kingdom') . '"><p class="language">English</p></a> ';
+            if ($lang === 'en_GB') {
+                echo '<span class="flag"><img class="flag_en" src="/assets/shared/langs/uk.png" alt="' . _('Flag of the United Kingdom') . '"><p class="language"><strong>English</strong></p></span> ';
+            } else {
+                echo '<a data-lang="en_GB" class="flag" href="/' . $path . '?hl=en">' .
+                '<img class="flag_en" src="/assets/shared/langs/uk.png" alt="' . _('Flag of the United Kingdom') . '"><p class="language">English</p></a> ';
+            }
         }
-        if (has_translation($page, 'ja')) {
+        if (has_translation($page, 'ja') && $lang === 'ja_JP') {
+            echo '<span class="flag"><img src="/assets/shared/langs/japan.png" alt="' . _('Flag of Japan') . '"><p class="language"><strong>日本語</strong></p></span>';
+        }
+        if (has_translation($page, 'ja') && $lang !== 'ja_JP') {
             echo '<a data-lang="ja_JP" class="flag" href="/' . $path . '?hl=jp">' .
             '<img src="/assets/shared/langs/japan.png" alt="' . _('Flag of Japan') . '"><p class="language">日本語</p></a> ';
         }
-        if (has_translation($page, 'zh')) {
+        if (has_translation($page, 'zh') && $lang === 'zh_CN') {
+            echo '<span class="flag"><img src="/assets/shared/langs/china.png" alt="' . _('Flag of the P.R.C.') . '"><p class="language"><strong>简体中文</strong></p></span>';
+        }
+        if (has_translation($page, 'zh') && $lang !== 'zh_CN') {
             echo '<a data-lang="zh_CN" class="flag" href="/' . $path . '?hl=zh">' .
             '<img src="/assets/shared/langs/china.png" alt="' . _('Flag of the P.R.C.') . '"><p class="language">简体中文</p></a> ';
         }
-        if (has_translation($page, 'ru')) {
+        if (has_translation($page, 'ru') && $lang === 'ru_RU') {
+            echo '<span class="flag"><img src="/assets/shared/langs/russia.png" alt="' . _('Flag of Russia') . '"><p class="language"><strong>Русский</strong></p></span>';
+        }
+        if (has_translation($page, 'ru') && $lang !== 'ru_RU') {
             echo '<a data-lang="ru_RU" class="flag" href="/' . $path . '?hl=ru">' .
             '<img src="/assets/shared/langs/russia.png" alt="' . _('Flag of Russia') . '"><p class="language">Русский</p></a>';
         }
-        if (has_translation($page, 'de')) {
+        if (has_translation($page, 'de') && $lang === 'de_DE') {
+            echo '<span class="flag"><img src="/assets/shared/langs/germany.png" alt="' . _('Flag of Germany') . '"><p class="language"><strong>Deutsch</strong></p></span>';
+        }
+        if (has_translation($page, 'de') && $lang !== 'de_DE') {
             echo '<a data-lang="de_DE" class="flag" href="/' . $path . '?hl=de">' .
             '<img src="/assets/shared/langs/germany.png" alt="' . _('Flag of Germany') . '"><p class="language">Deutsch</p></a>';
         }
-        if (has_translation($page, 'es')) {
+        if (has_translation($page, 'es') && $lang === 'es_ES') {
+            echo '<span class="flag"><img src="/assets/shared/langs/spain.png" alt="' . _('Flag of Spain') . '"><p class="language"><strong>Español</strong></p></span>';
+        }
+        if (has_translation($page, 'es') && $lang !== 'es_ES') {
             echo '<a data-lang="es_ES" class="flag" href="/' . $path . '?hl=es">' .
             '<img src="/assets/shared/langs/spain.png" alt="' . _('Flag of Spain') . '"><p class="language">Español</p></a>';
         }
