@@ -336,7 +336,7 @@ function player_sort(string $a, string $b) {
             <select id='search_category'>
                 <option value=''>...</option>
                 <?php
-                    $categories = curl_get($API_BASE . '/api/v1/category/?type=LNN&region=Eastern' . ($time_travel ? '&release_date__lte=' . $time_travel : ''));
+                    $categories = curl_get($API_BASE . '/api/v1/category/?type=LNN&region=Eastern' . ($time_travel ? '&release_date__lte=' . $time_travel : '') . '&ordering=game,shot');
                     $categories = json_decode($categories, true);
                     foreach ($categories as $key => $category) {
                         $game = $category['game'];
