@@ -4,6 +4,12 @@ h1 {
 p {
     margin: 10px;
 }
+p.global_banner {
+    margin-top: -15px;
+    margin-left: -10px;
+    margin-right: -10px;
+    margin-bottom: 24px;
+}
 table, th, td {
     border: 1px solid #000;
 }
