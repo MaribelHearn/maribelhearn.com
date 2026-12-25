@@ -307,7 +307,7 @@ function getHistoryCategories(game) {
     historyCategory.innerHTML = "<option value=''>...</option>";
 
     const xhr = new XMLHttpRequest();
-    xhr.open('GET', `${API_BASE}/api/v1/category/?game=${game}&type=Score&region=Eastern${timeTravel ? "&release_date__lte=" + timeTravel : ""}`);
+    xhr.open('GET', `${API_BASE}/api/v1/category/?game=${game}&type=Score&region=Eastern${timeTravel ? "&release_date__lte=" + timeTravel : ""}&ordering=game,difficulty,shot`);
     xhr.onreadystatechange = function () {
         if (this.readyState === 4) {
             if (this.status === 200) {

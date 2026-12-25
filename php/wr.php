@@ -517,7 +517,7 @@ function format_lm(string $lm, string $lang) {
             echo '<div id="history_old"><h2>' . _('History') . '</h2><div class="center">';
             echo '<label for="history_category_old">' . _('Category') . '</label><select id="history_category_old">';
             echo '<option value="">...</option>';
-            $categories = curl_get($API_BASE . '/api/v1/category/?type=Score&region=Eastern&historical=true' . ($time_travel ? '&release_date__lte=' . $time_travel : ''));
+            $categories = curl_get($API_BASE . '/api/v1/category/?type=Score&region=Eastern&historical=true' . ($time_travel ? '&release_date__lte=' . $time_travel : '') . '&ordering=game,difficulty,shot');
             if (strpos($categories, 'Internal Server Error') === false) {
                 $categories = json_decode($categories, true);
                 foreach ($categories as $key => $category) {
