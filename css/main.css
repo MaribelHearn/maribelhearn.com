@@ -15,7 +15,7 @@ li {
     list-style-position: inside;
     margin: 3px;
 }
-p {
+p:not(.global_banner) {
     margin: 4px;
 }
 input[type=button] {
