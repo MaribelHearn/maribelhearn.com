@@ -6,8 +6,8 @@ p {
 }
 p.global_banner {
     margin-top: -15px;
-    margin-left: -10px;
-    margin-right: -10px;
+    margin-left: -8px;
+    margin-right: -8px;
     margin-bottom: 24px;
 }
 table tbody:not(.ranking) {
