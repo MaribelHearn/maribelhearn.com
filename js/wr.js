@@ -393,10 +393,6 @@ function showPlayerWRs(player, records) {
     playerTable.innerHTML = "";
 
     for (const data of records) {
-        if (data.player !== player) {
-            continue;
-        }
-
         const game = data.category.game;
         const diff = data.category.difficulty;
         const shot = data.category.shot;
@@ -483,7 +479,7 @@ function getPlayerWRs(player) {
     document.getElementById("player_loading").style.display = "block";
     document.getElementById("empty_results").style.display = "none";
     const xhr = new XMLHttpRequest();
-    xhr.open('GET', `${API_BASE}/api/v1/replay/?ordering=game,difficulty&type=Score&region=Eastern&verified=true&historical=true${timeTravel ? "&date__lte=" + timeTravel : ""}${!formerWRenabled ? "&score__wr=true" : ""}`);
+    xhr.open('GET', `${API_BASE}/api/v1/replay/?ordering=game,difficulty&player=${player}&type=Score&region=Eastern&verified=true&historical=true${timeTravel ? "&date__lte=" + timeTravel : ""}${!formerWRenabled ? "&score__wr=true" : ""}`);
     xhr.onreadystatechange = function () {
         if (this.readyState === 4) {
             if (this.status === 200) {
@@ -743,7 +739,6 @@ function init() {
     formerWRenabled = localStorage.getItem("formerWRenabled") ? true : false;
     setEventListeners();
     setAttributes();
-    //getPlayerSearchOptions();
 
     if (getCookie("video_enabled")) {
         videoEnabled = Boolean(getCookie("video_enabled"));
