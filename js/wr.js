@@ -372,18 +372,13 @@ function setPlayer(event) {
 }
 
 function showPlayerWRs(player, records) {
-    const playerList = document.getElementById("player_list");
-    let wrData;
-
     if (player === "") {
         document.getElementById("player_loading").style.display = "none";
         return;
     }
 
-    if (formerWRenabled) {
-        wrData = JSON.parse(document.getElementById("wrdata").value);
-    }
-
+    const playerList = document.getElementById("player_list");
+    const wrData = JSON.parse(document.getElementById("wrdata").value);
     let numberOfWRs = 0;
     let currentGame = "";
     let currentDiff = "";
@@ -396,6 +391,11 @@ function showPlayerWRs(player, records) {
         const game = data.category.game;
         const diff = data.category.difficulty;
         const shot = data.category.shot;
+
+        if (!formerWRenabled && wrData[game][diff][shot] !== data.score) {
+            // run is not WR; skip
+            continue;
+        }
 
         let replay, video, date;
 
